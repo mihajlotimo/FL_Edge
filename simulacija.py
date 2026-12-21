@@ -132,7 +132,7 @@ def pokreni(podesavanja):
     velicina_mb = broj_parametara(Mreza()) * 4 / 1024 / 1024
     tabela["poslato"] = [0 if r == 0 else poslato for r in tabela["runda"]]
     tabela["mb"] = (tabela["poslato"] + tabela["vratilo"]) * velicina_mb
-    for kljuc in ["naziv", "algoritam", "mu", "podela", "alfa", "klijenata", "udeo", "ispadanje", "dp_sum", "seed"]:
+    for kljuc in ["naziv", "algoritam", "mu", "podela", "alfa", "klijenata", "udeo", "ispadanje", "dp_sum", "dp_klip", "epohe", "seed"]:
         tabela[kljuc] = p[kljuc]
     return tabela
 

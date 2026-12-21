@@ -9,6 +9,7 @@ from sklearn.metrics import f1_score
 warnings.filterwarnings("ignore", message=".*Secure RNG turned off.*")
 warnings.filterwarnings("ignore", message=".*Using a non-full backward hook.*")
 warnings.filterwarnings("ignore", message=".*Optimal order is the.*")
+warnings.filterwarnings("ignore", message=".*Full backward hook is firing.*")
 
 BROJ_ULAZA = 561
 BROJ_KLASA = 6
@@ -79,7 +80,9 @@ def testiraj(model, x, y):
 
 def epsilon_za_klijenta(broj_primera, batch, epohe, dp_sum, broj_ucesca, delta):
     from opacus.accountants import RDPAccountant
-    if dp_sum <= 0 or broj_ucesca == 0:
+    if broj_ucesca == 0:
+        return 0.0
+    if dp_sum <= 0:
         return float("inf")
     stopa = batch / broj_primera
     koraka = int(np.ceil(epohe * broj_primera / batch)) * broj_ucesca
